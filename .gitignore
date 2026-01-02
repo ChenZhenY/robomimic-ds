@@ -6,6 +6,9 @@ tests/assets/test.hdf5
 tests/assets/test_v141.hdf5
 tests/assets/test_v15.hdf5
 
+robomimic/exps/results/
+robomimic/exps/rollouts/
+
 # pycharm configs
 .idea/
 
@@ -14,6 +17,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+logs/
+videos/
+datasets/
 
 .DS_Store
 

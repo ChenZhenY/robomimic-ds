@@ -430,6 +430,7 @@ def policy_from_checkpoint(device=None, ckpt_path=None, ckpt_dict=None, verbose=
         obs_key_shapes=shape_meta["all_shapes"],
         ac_dim=shape_meta["ac_dim"],
         device=device,
+        eval=True
     )
     model.deserialize(ckpt_dict["model"])
     model.set_eval()

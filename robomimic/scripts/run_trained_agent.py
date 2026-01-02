@@ -112,7 +112,7 @@ def rollout(policy, env, horizon, render=False, video_writer=None, video_skip=5,
         traj.update(dict(obs=[], next_obs=[]))
     try:
         for step_i in range(horizon):
-
+            
             # get action from policy
             act = policy(ob=obs)
 
@@ -228,6 +228,7 @@ def run_trained_agent(args):
 
     rollout_stats = []
     for i in range(rollout_num_episodes):
+        print(f"Starting rollout {i + 1}/{rollout_num_episodes}")
         stats, traj = rollout(
             policy=policy, 
             env=env, 

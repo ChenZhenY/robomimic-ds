@@ -51,7 +51,7 @@ def algo_name_to_factory_func(algo_name):
     return REGISTERED_ALGO_FACTORY_FUNCS[algo_name]
 
 
-def algo_factory(algo_name, config, obs_key_shapes, ac_dim, device):
+def algo_factory(algo_name, config, obs_key_shapes, ac_dim, device, eval=False):
     """
     Factory function for creating algorithms based on the algorithm name and config.
 
@@ -65,6 +65,8 @@ def algo_factory(algo_name, config, obs_key_shapes, ac_dim, device):
         ac_dim (int): dimension of action space
 
         device (torch.Device): where the algo should live (i.e. cpu, gpu)
+
+        eval (bool): whether to create optimizers
     """
 
     # @algo_name is included as an arg to be explicit, but make sure it matches the config
@@ -82,6 +84,7 @@ def algo_factory(algo_name, config, obs_key_shapes, ac_dim, device):
         obs_key_shapes=obs_key_shapes,
         ac_dim=ac_dim,
         device=device,
+        eval=eval,
         **algo_kwargs
     )
 
@@ -100,7 +103,8 @@ class Algo(object):
         global_config,
         obs_key_shapes,
         ac_dim,
-        device
+        device,
+        eval=False
     ):
         """
         Args:
@@ -130,7 +134,8 @@ class Algo(object):
         self.nets = nn.ModuleDict()
         self._create_shapes(obs_config.modalities, obs_key_shapes)
         self._create_networks()
-        self._create_optimizers()
+        if not eval:
+            self._create_optimizers()
         assert isinstance(self.nets, nn.ModuleDict)
 
     def _create_shapes(self, obs_keys, obs_key_shapes):
